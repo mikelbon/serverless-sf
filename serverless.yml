@@ -1,0 +1,74 @@
+service: mi-proyecto-serverless
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - dynamodb:PutItem
+        - dynamodb:GetItem
+        - dynamodb:UpdateItem
+        - dynamodb:DeleteItem
+        - dynamodb:Scan
+      Resource:
+        - arn:aws:dynamodb:${self:provider.region}:*:table/TablaAlumnos
+
+plugins:
+  - serverless-plugin-typescript
+  - serverless-offline
+
+functions:
+  createAlumno:
+    handler: src/handlers/handler.createAlumno
+    events:
+      - http:
+          path: alumnos
+          method: post
+
+  getAlumno:
+    handler: src/handlers/handler.getAlumno
+    events:
+      - http:
+          path: alumnos/{id}
+          method: get
+          cors: true
+
+  updateAlumno:
+    handler: src/handlers/handler.updateAlumno
+    events:
+      - http:
+          path: alumnos/{id}
+          method: put
+
+  deleteAlumno:
+    handler: src/handlers/handler.deleteAlumno
+    events:
+      - http:
+          path: alumnos/{id}
+          method: delete
+
+  listAlumnos:
+    handler: src/handlers/handler.listAlumnos
+    events:
+      - http:
+          path: alumnos
+          method: get
+
+resources:
+  Resources:
+    TablaAlumnos:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: TablaAlumnos
+        AttributeDefinitions:
+          - AttributeName: alumnoId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: alumnoId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+    

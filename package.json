@@ -1,0 +1,28 @@
+{
+  "name": "mi-proyecto-serverless",
+  "version": "1.0.0",
+  "description": "Stack Serverless con TypeScript, modular y troll-proof",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "offline": "node --no-experimental-detect-module $(which serverless) offline",
+    "deploy": "node --no-experimental-detect-module $(which serverless) deploy",
+    "remove": "serverless remove",
+    "lint": "npx eslint . --ext .ts",
+    "test": "echo \"Aquí irían tus tests con Jest, Mocha o Karate\"",
+    "stress": "echo \"Aquí iría tu script Gatling-Karate para performance\""
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.120",
+    "@types/node": "^20.6.0",
+    "serverless": "3.40.0",
+    "serverless-domain-manager": "^8.0.0",
+    "serverless-offline": "12.0.0",
+    "serverless-plugin-typescript": "^2.1.5",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "aws-sdk": "^2.1692.0",
+    "uuid": "^11.1.0"
+  }
+}
