@@ -1,9 +1,10 @@
 import { APIGatewayProxyHandler } from 'aws-lambda';
 import { DynamoDB } from 'aws-sdk';
 import { v4 as uuidv4 } from 'uuid';
+import { Alumno } from '../models/alumno';
 
 const db = new DynamoDB.DocumentClient();
-const TABLE_NAME = 'TablaAlumnos';
+const TABLE_NAME = 'Alumnos';
 
 export const createAlumno: APIGatewayProxyHandler = async (event) => {
   console.log('[CREATE] Event body:', event.body);
@@ -17,12 +18,12 @@ export const createAlumno: APIGatewayProxyHandler = async (event) => {
     };
   }
   try {
-    const alumno = {
+    const alumno: Alumno = {
       alumnoId: uuidv4(),
       nombre: data.nombre,
       edad: data.edad,
       curso: data.curso,
-      activo: data.activo
+      activo: data.activo ?? true
     };
     await db.put({ TableName: TABLE_NAME, Item: alumno }).promise();
     console.log(`[CREATE] Alumno creado: ${alumno.alumnoId} - ${alumno.nombre}`);
@@ -35,7 +36,6 @@ export const createAlumno: APIGatewayProxyHandler = async (event) => {
     };
   }
 };
-
 
 export const getAlumno: APIGatewayProxyHandler = async (event) => {
   console.log('🔍 [getAlumno] Inicio de ejecución');
@@ -59,10 +59,11 @@ export const getAlumno: APIGatewayProxyHandler = async (event) => {
       };
     }
     console.log(`[getAlumno] Alumno encontrado: ${JSON.stringify(result.Item)}`);
+    const alumno = result.Item as Alumno;
     return {
       statusCode: 200,
       headers: defaultHeaders(),
-      body: JSON.stringify(result.Item),
+      body: JSON.stringify(alumno),
     };
   } catch (error) {
     console.error('[getAlumno] Error inesperado:', error);
@@ -127,7 +128,7 @@ export const updateAlumno: APIGatewayProxyHandler = async (event) => {
   const UpdateExpression = 'SET ' + updateExpressions.join(', ');
 
   try {
-    await db
+    const updated = await db
       .update({
         TableName: TABLE_NAME,
         Key: { alumnoId },
@@ -137,12 +138,13 @@ export const updateAlumno: APIGatewayProxyHandler = async (event) => {
         ReturnValues: 'ALL_NEW',
       })
       .promise();
+    const alumnoActualizado = updated.Attributes as Alumno;
 
     console.log(`[updateAlumno] Alumno ${alumnoId} actualizado`);
     return {
       statusCode: 200,
       headers: defaultHeaders(),
-      body: JSON.stringify({ message: 'Alumno actualizado correctamente' }),
+      body: JSON.stringify(alumnoActualizado),
     };
   } catch (error) {
     console.error('[updateAlumno] Error al actualizar:', error);
@@ -156,13 +158,19 @@ export const updateAlumno: APIGatewayProxyHandler = async (event) => {
 
 export const deleteAlumno: APIGatewayProxyHandler = async (event) => {
   const alumnoId = event.pathParameters?.id;
+  const alumno = await db.get({ TableName: TABLE_NAME, Key: { alumnoId } }).promise();
   await db.delete({ TableName: TABLE_NAME, Key: { alumnoId } }).promise();
-  return { statusCode: 204, body: '' };
+  return {
+    statusCode: 200,
+    headers: defaultHeaders(),
+    body: JSON.stringify(alumno.Item as Alumno),
+  }
 };
 
 export const listAlumnos: APIGatewayProxyHandler = async () => {
   const result = await db.scan({ TableName: TABLE_NAME }).promise();
-  return { statusCode: 200, body: JSON.stringify(result.Items) };
+  const alumnos = result.Items as Alumno[];
+  return { statusCode: 200, body: JSON.stringify(alumnos) };
 }
 
 const defaultHeaders = () => ({

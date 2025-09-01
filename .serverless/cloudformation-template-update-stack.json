@@ -168,7 +168,7 @@
                     "dynamodb:DeleteItem",
                     "dynamodb:Scan"
                   ],
-                  "Resource": "arn:aws:dynamodb:us-east-1:*:table/TablaAlumnos"
+                  "Resource": "arn:aws:dynamodb:us-east-1:*:table/Alumnos"
                 }
               ]
             }
@@ -197,9 +197,9 @@
           "S3Bucket": {
             "Ref": "ServerlessDeploymentBucket"
           },
-          "S3Key": "serverless/mi-proyecto-serverless/dev/1756682376030-2025-08-31T23:19:36.030Z/mi-proyecto-serverless.zip"
+          "S3Key": "serverless/mi-proyecto-serverless/dev/1756694044437-2025-09-01T02:34:04.437Z/mi-proyecto-serverless.zip"
         },
-        "Handler": "src/handlers/handler.createAlumno",
+        "Handler": "src/handlers/alumno.createAlumno",
         "Runtime": "nodejs18.x",
         "FunctionName": "mi-proyecto-serverless-dev-createAlumno",
         "MemorySize": 1024,
@@ -222,9 +222,9 @@
           "S3Bucket": {
             "Ref": "ServerlessDeploymentBucket"
           },
-          "S3Key": "serverless/mi-proyecto-serverless/dev/1756682376030-2025-08-31T23:19:36.030Z/mi-proyecto-serverless.zip"
+          "S3Key": "serverless/mi-proyecto-serverless/dev/1756694044437-2025-09-01T02:34:04.437Z/mi-proyecto-serverless.zip"
         },
-        "Handler": "src/handlers/handler.getAlumno",
+        "Handler": "src/handlers/alumno.getAlumno",
         "Runtime": "nodejs18.x",
         "FunctionName": "mi-proyecto-serverless-dev-getAlumno",
         "MemorySize": 1024,
@@ -247,9 +247,9 @@
           "S3Bucket": {
             "Ref": "ServerlessDeploymentBucket"
           },
-          "S3Key": "serverless/mi-proyecto-serverless/dev/1756682376030-2025-08-31T23:19:36.030Z/mi-proyecto-serverless.zip"
+          "S3Key": "serverless/mi-proyecto-serverless/dev/1756694044437-2025-09-01T02:34:04.437Z/mi-proyecto-serverless.zip"
         },
-        "Handler": "src/handlers/handler.updateAlumno",
+        "Handler": "src/handlers/alumno.updateAlumno",
         "Runtime": "nodejs18.x",
         "FunctionName": "mi-proyecto-serverless-dev-updateAlumno",
         "MemorySize": 1024,
@@ -272,9 +272,9 @@
           "S3Bucket": {
             "Ref": "ServerlessDeploymentBucket"
           },
-          "S3Key": "serverless/mi-proyecto-serverless/dev/1756682376030-2025-08-31T23:19:36.030Z/mi-proyecto-serverless.zip"
+          "S3Key": "serverless/mi-proyecto-serverless/dev/1756694044437-2025-09-01T02:34:04.437Z/mi-proyecto-serverless.zip"
         },
-        "Handler": "src/handlers/handler.deleteAlumno",
+        "Handler": "src/handlers/alumno.deleteAlumno",
         "Runtime": "nodejs18.x",
         "FunctionName": "mi-proyecto-serverless-dev-deleteAlumno",
         "MemorySize": 1024,
@@ -297,9 +297,9 @@
           "S3Bucket": {
             "Ref": "ServerlessDeploymentBucket"
           },
-          "S3Key": "serverless/mi-proyecto-serverless/dev/1756682376030-2025-08-31T23:19:36.030Z/mi-proyecto-serverless.zip"
+          "S3Key": "serverless/mi-proyecto-serverless/dev/1756694044437-2025-09-01T02:34:04.437Z/mi-proyecto-serverless.zip"
         },
-        "Handler": "src/handlers/handler.listAlumnos",
+        "Handler": "src/handlers/alumno.listAlumnos",
         "Runtime": "nodejs18.x",
         "FunctionName": "mi-proyecto-serverless-dev-listAlumnos",
         "MemorySize": 1024,
@@ -315,54 +315,54 @@
         "ListAlumnosLogGroup"
       ]
     },
-    "CreateAlumnoLambdaVersionX8a5JSVvSlcQiK44IL9Gjjh2Yrrbg1B7xPWoKDGzXY": {
+    "CreateAlumnoLambdaVersionig5K9664pCkBMO4kYtPtq5PAFAnoKtohGGlvxKNOZc": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "CreateAlumnoLambdaFunction"
         },
-        "CodeSha256": "yYppnLtXIA2Duw8EWc1KYDWXXJuFX0KN6aXF3NDH81E="
+        "CodeSha256": "nxt3BeE1fxM79DjhZx1nTAgcljWR4WYoNXidnZRCpPs="
       }
     },
-    "GetAlumnoLambdaVersion4RPRrOU9WLf6vEVsDwQBy7MauSbSLKFRbrRTIq8vJg": {
+    "GetAlumnoLambdaVersionhgsx5z1B2OHQOLLGirLGUXjb2LNPdeCGuHdALNBkc": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "GetAlumnoLambdaFunction"
         },
-        "CodeSha256": "yYppnLtXIA2Duw8EWc1KYDWXXJuFX0KN6aXF3NDH81E="
+        "CodeSha256": "nxt3BeE1fxM79DjhZx1nTAgcljWR4WYoNXidnZRCpPs="
       }
     },
-    "UpdateAlumnoLambdaVersionCmMoZe4krbwqTJRnR9ZKxV8zRDZRHfp3zqZoJQBs": {
+    "UpdateAlumnoLambdaVersionF33oWGAdkYXJNFDtuPjft2hNqYvuD5oYHKCSAig": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "UpdateAlumnoLambdaFunction"
         },
-        "CodeSha256": "yYppnLtXIA2Duw8EWc1KYDWXXJuFX0KN6aXF3NDH81E="
+        "CodeSha256": "nxt3BeE1fxM79DjhZx1nTAgcljWR4WYoNXidnZRCpPs="
       }
     },
-    "DeleteAlumnoLambdaVersionJ5W3VzxgxJTMP4OPDRIjbI7odoiU5LHQBjW8bxalEQ": {
+    "DeleteAlumnoLambdaVersionUfvfIopmNoNB9sfBQCEOtTqdvU6ZkM8Ff090JjFLyQ": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "DeleteAlumnoLambdaFunction"
         },
-        "CodeSha256": "yYppnLtXIA2Duw8EWc1KYDWXXJuFX0KN6aXF3NDH81E="
+        "CodeSha256": "nxt3BeE1fxM79DjhZx1nTAgcljWR4WYoNXidnZRCpPs="
       }
     },
-    "ListAlumnosLambdaVersionMDXxL9EIdjR0Wlk8RliEPS7wbsR6OZtoU3hkfIUkc": {
+    "ListAlumnosLambdaVersionRuY0n4BDN2vDHB63OT3uMBmnxFvxNW9y5TCkjnfjc": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "ListAlumnosLambdaFunction"
         },
-        "CodeSha256": "yYppnLtXIA2Duw8EWc1KYDWXXJuFX0KN6aXF3NDH81E="
+        "CodeSha256": "nxt3BeE1fxM79DjhZx1nTAgcljWR4WYoNXidnZRCpPs="
       }
     },
     "ApiGatewayRestApi": {
@@ -399,51 +399,6 @@
           "Ref": "ApiGatewayResourceAlumnos"
         },
         "PathPart": "{id}",
-        "RestApiId": {
-          "Ref": "ApiGatewayRestApi"
-        }
-      }
-    },
-    "ApiGatewayMethodAlumnosIdVarOptions": {
-      "Type": "AWS::ApiGateway::Method",
-      "Properties": {
-        "AuthorizationType": "NONE",
-        "HttpMethod": "OPTIONS",
-        "MethodResponses": [
-          {
-            "StatusCode": "200",
-            "ResponseParameters": {
-              "method.response.header.Access-Control-Allow-Origin": true,
-              "method.response.header.Access-Control-Allow-Headers": true,
-              "method.response.header.Access-Control-Allow-Methods": true
-            },
-            "ResponseModels": {}
-          }
-        ],
-        "RequestParameters": {},
-        "Integration": {
-          "Type": "MOCK",
-          "RequestTemplates": {
-            "application/json": "{statusCode:200}"
-          },
-          "ContentHandling": "CONVERT_TO_TEXT",
-          "IntegrationResponses": [
-            {
-              "StatusCode": "200",
-              "ResponseParameters": {
-                "method.response.header.Access-Control-Allow-Origin": "'*'",
-                "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Amz-User-Agent,X-Amzn-Trace-Id'",
-                "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET'"
-              },
-              "ResponseTemplates": {
-                "application/json": ""
-              }
-            }
-          ]
-        },
-        "ResourceId": {
-          "Ref": "ApiGatewayResourceAlumnosIdVar"
-        },
         "RestApiId": {
           "Ref": "ApiGatewayRestApi"
         }
@@ -679,7 +634,7 @@
         "ListAlumnosLambdaPermissionApiGateway"
       ]
     },
-    "ApiGatewayDeployment1756682251113": {
+    "ApiGatewayDeployment1756693937093": {
       "Type": "AWS::ApiGateway::Deployment",
       "Properties": {
         "RestApiId": {
@@ -688,7 +643,6 @@
         "StageName": "dev"
       },
       "DependsOn": [
-        "ApiGatewayMethodAlumnosIdVarOptions",
         "ApiGatewayMethodAlumnosPost",
         "ApiGatewayMethodAlumnosIdVarGet",
         "ApiGatewayMethodAlumnosIdVarPut",
@@ -884,7 +838,7 @@
     "TablaAlumnos": {
       "Type": "AWS::DynamoDB::Table",
       "Properties": {
-        "TableName": "TablaAlumnos",
+        "TableName": "Alumnos",
         "AttributeDefinitions": [
           {
             "AttributeName": "alumnoId",
@@ -913,7 +867,7 @@
     "CreateAlumnoLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "CreateAlumnoLambdaVersionX8a5JSVvSlcQiK44IL9Gjjh2Yrrbg1B7xPWoKDGzXY"
+        "Ref": "CreateAlumnoLambdaVersionig5K9664pCkBMO4kYtPtq5PAFAnoKtohGGlvxKNOZc"
       },
       "Export": {
         "Name": "sls-mi-proyecto-serverless-dev-CreateAlumnoLambdaFunctionQualifiedArn"
@@ -922,7 +876,7 @@
     "GetAlumnoLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "GetAlumnoLambdaVersion4RPRrOU9WLf6vEVsDwQBy7MauSbSLKFRbrRTIq8vJg"
+        "Ref": "GetAlumnoLambdaVersionhgsx5z1B2OHQOLLGirLGUXjb2LNPdeCGuHdALNBkc"
       },
       "Export": {
         "Name": "sls-mi-proyecto-serverless-dev-GetAlumnoLambdaFunctionQualifiedArn"
@@ -931,7 +885,7 @@
     "UpdateAlumnoLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "UpdateAlumnoLambdaVersionCmMoZe4krbwqTJRnR9ZKxV8zRDZRHfp3zqZoJQBs"
+        "Ref": "UpdateAlumnoLambdaVersionF33oWGAdkYXJNFDtuPjft2hNqYvuD5oYHKCSAig"
       },
       "Export": {
         "Name": "sls-mi-proyecto-serverless-dev-UpdateAlumnoLambdaFunctionQualifiedArn"
@@ -940,7 +894,7 @@
     "DeleteAlumnoLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "DeleteAlumnoLambdaVersionJ5W3VzxgxJTMP4OPDRIjbI7odoiU5LHQBjW8bxalEQ"
+        "Ref": "DeleteAlumnoLambdaVersionUfvfIopmNoNB9sfBQCEOtTqdvU6ZkM8Ff090JjFLyQ"
       },
       "Export": {
         "Name": "sls-mi-proyecto-serverless-dev-DeleteAlumnoLambdaFunctionQualifiedArn"
@@ -949,7 +903,7 @@
     "ListAlumnosLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "ListAlumnosLambdaVersionMDXxL9EIdjR0Wlk8RliEPS7wbsR6OZtoU3hkfIUkc"
+        "Ref": "ListAlumnosLambdaVersionRuY0n4BDN2vDHB63OT3uMBmnxFvxNW9y5TCkjnfjc"
       },
       "Export": {
         "Name": "sls-mi-proyecto-serverless-dev-ListAlumnosLambdaFunctionQualifiedArn"

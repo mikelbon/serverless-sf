@@ -15,7 +15,7 @@ provider:
         - dynamodb:DeleteItem
         - dynamodb:Scan
       Resource:
-        - arn:aws:dynamodb:${self:provider.region}:*:table/TablaAlumnos
+        - arn:aws:dynamodb:${self:provider.region}:*:table/Alumnos
 
 plugins:
   - serverless-plugin-typescript
@@ -23,36 +23,35 @@ plugins:
 
 functions:
   createAlumno:
-    handler: src/handlers/handler.createAlumno
+    handler: src/handlers/alumno.createAlumno
     events:
       - http:
           path: alumnos
           method: post
 
   getAlumno:
-    handler: src/handlers/handler.getAlumno
+    handler: src/handlers/alumno.getAlumno
     events:
       - http:
           path: alumnos/{id}
           method: get
-          cors: true
 
   updateAlumno:
-    handler: src/handlers/handler.updateAlumno
+    handler: src/handlers/alumno.updateAlumno
     events:
       - http:
           path: alumnos/{id}
           method: put
 
   deleteAlumno:
-    handler: src/handlers/handler.deleteAlumno
+    handler: src/handlers/alumno.deleteAlumno
     events:
       - http:
           path: alumnos/{id}
           method: delete
 
   listAlumnos:
-    handler: src/handlers/handler.listAlumnos
+    handler: src/handlers/alumno.listAlumnos
     events:
       - http:
           path: alumnos
@@ -63,7 +62,7 @@ resources:
     TablaAlumnos:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: TablaAlumnos
+        TableName: Alumnos
         AttributeDefinitions:
           - AttributeName: alumnoId
             AttributeType: S
@@ -71,4 +70,3 @@ resources:
           - AttributeName: alumnoId
             KeyType: HASH
         BillingMode: PAY_PER_REQUEST
-    
