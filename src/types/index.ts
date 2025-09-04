@@ -21,7 +21,12 @@ export interface PagoOutput{
     referencia: string;
 }
 
-export interface ConfirmacionInput extends PagoOutput{}
+export interface ConfirmacionInput extends PagoOutput{
+  estado: 'aprobado' | 'rechazado';
+  referencia: string;
+  medio: MedioDePago;
+  usuarioId?: string;
+}
 
 export interface ConfirmacionOutput {
    confirmado: boolean;
@@ -29,3 +34,4 @@ export interface ConfirmacionOutput {
    medio: MedioDePago;
    timestamp: string;
 }
+

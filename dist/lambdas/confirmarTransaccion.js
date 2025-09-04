@@ -1,26 +1,28 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.handler = void 0;
+const client_dynamodb_1 = require("@aws-sdk/client-dynamodb");
+const dynamo = new client_dynamodb_1.DynamoDBClient({});
 const handler = async (event) => {
-    if (!event.estado) {
-        throw new Error(JSON.stringify({
-            code: "FALTA_ESTADO",
-            message: "No se recibió el estado de la transacción",
-            hint: "Verifica que el paso anterior incluya el campo 'estado'"
-        }));
-    }
     if (event.estado !== "aprobado") {
-        throw new Error(JSON.stringify({
-            code: "TRANSACCION_FALLIDA",
-            message: "La transacción no fue aprobada",
-            hint: "Verifica el resultado del pago antes de confirmar"
-        }));
+        throw new Error("Transacción fallida");
     }
+    const timestamp = new Date().toISOString();
+    await dynamo.send(new client_dynamodb_1.PutItemCommand({
+        TableName: "Transacciones",
+        Item: {
+            referencia: { S: event.referencia },
+            medio: { S: event.medio },
+            estado: { S: event.estado },
+            timestamp: { S: timestamp },
+            usuarioId: { S: event.usuarioId ?? "desconocido" }
+        }
+    }));
     return {
         confirmado: true,
         referencia: event.referencia,
         medio: event.medio,
-        timestamp: new Date().toISOString()
+        timestamp
     };
 };
 exports.handler = handler;

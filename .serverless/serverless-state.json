@@ -16,12 +16,14 @@
             "dynamodb:GetItem",
             "dynamodb:UpdateItem",
             "dynamodb:DeleteItem",
+            "dynamodb:Query",
             "dynamodb:Scan",
             "lambda:InvokeFunction"
           ],
           "Resource": [
             "arn:aws:dynamodb:us-east-1:*:table/Alumnos",
-            "arn:aws:dynamodb:us-east-1:*:table/Aulas"
+            "arn:aws:dynamodb:us-east-1:*:table/Aulas",
+            "arn:aws:dynamodb:us-east-1:*:table/Transacciones"
           ]
         }
       ],
@@ -98,6 +100,18 @@
                   }
                 ]
               }
+            }
+          },
+          "ListTransaccionesPorUsuarioLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/mi-proyecto-serverless-dev-listTransaccionesPorUsuario"
+            }
+          },
+          "GetTransaccionLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/mi-proyecto-serverless-dev-getTransaccion"
             }
           },
           "ValidarDatosLogGroup": {
@@ -265,6 +279,56 @@
               }
             }
           },
+          "ListTransaccionesPorUsuarioLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": {
+                  "Ref": "ServerlessDeploymentBucket"
+                },
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
+              },
+              "Handler": "src/lambdas/listTransaccionesPorUsuario.handler",
+              "Runtime": "nodejs18.x",
+              "FunctionName": "mi-proyecto-serverless-dev-listTransaccionesPorUsuario",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "ListTransaccionesPorUsuarioLogGroup"
+            ]
+          },
+          "GetTransaccionLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": {
+                  "Ref": "ServerlessDeploymentBucket"
+                },
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
+              },
+              "Handler": "src/lambdas/getTransaccion.handler",
+              "Runtime": "nodejs18.x",
+              "FunctionName": "mi-proyecto-serverless-dev-getTransaccion",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "GetTransaccionLogGroup"
+            ]
+          },
           "ValidarDatosLambdaFunction": {
             "Type": "AWS::Lambda::Function",
             "Properties": {
@@ -272,7 +336,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/lambdas/validarDatos.handler",
               "Runtime": "nodejs18.x",
@@ -297,7 +361,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/lambdas/confirmarTransaccion.handler",
               "Runtime": "nodejs18.x",
@@ -322,7 +386,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/lambdas/pagoConTarjeta.handler",
               "Runtime": "nodejs18.x",
@@ -347,7 +411,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/lambdas/pagoConYape.handler",
               "Runtime": "nodejs18.x",
@@ -372,7 +436,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/lambdas/manejarErrorValidacion.handler",
               "Runtime": "nodejs18.x",
@@ -397,7 +461,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.createAlumno",
               "Runtime": "nodejs18.x",
@@ -422,7 +486,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.getAlumno",
               "Runtime": "nodejs18.x",
@@ -447,7 +511,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.updateAlumno",
               "Runtime": "nodejs18.x",
@@ -472,7 +536,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.deleteAlumno",
               "Runtime": "nodejs18.x",
@@ -497,7 +561,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.listAlumnos",
               "Runtime": "nodejs18.x",
@@ -522,7 +586,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/alumno/index.listAlumnosPorAula",
               "Runtime": "nodejs18.x",
@@ -547,7 +611,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/aula/index.createAula",
               "Runtime": "nodejs18.x",
@@ -572,7 +636,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/aula/index.getAula",
               "Runtime": "nodejs18.x",
@@ -597,7 +661,7 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z/mi-proyecto-serverless.zip"
+                "S3Key": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z/mi-proyecto-serverless.zip"
               },
               "Handler": "src/handlers/aula/index.listAulas",
               "Runtime": "nodejs18.x",
@@ -615,144 +679,164 @@
               "ListAulasLogGroup"
             ]
           },
-          "ValidarDatosLambdaVersionGzkPCDlikGsTYjzcWLWE3jPNCOnhDNpmXD4bjUEi1E": {
+          "ListTransaccionesPorUsuarioLambdaVersionfMUdHGFrZLPecIMXuYfXYGAbtF7xawBR4YDvzFEeQM": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "ListTransaccionesPorUsuarioLambdaFunction"
+              },
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
+            }
+          },
+          "GetTransaccionLambdaVersionh6C1BbuALY6Kw1PVb5fjSPkvTzCXBdM1GWZJBrlIY": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "GetTransaccionLambdaFunction"
+              },
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
+            }
+          },
+          "ValidarDatosLambdaVersionBDt5qTOaWnoX8itDFHgp76vICsWxiwWAnsXoThac4": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ValidarDatosLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "ConfirmarTransaccionLambdaVersionViV4kRyPqIXEjZLe9DoPJhq0D6wey3rQSHOYQDhlk": {
+          "ConfirmarTransaccionLambdaVersionnEGl8xY8fGk42xSO4A8BukV3Yt6vUdOYd8yyZtIXR8": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ConfirmarTransaccionLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "PagoConTarjetaLambdaVersion4gu4O3zbIK9erdcj3p455CVkwfFfmwevO11kXEP8OQ": {
+          "PagoConTarjetaLambdaVersionW83W7FGXZDlTS03uJKppcCDKly4aEyZlOhnnxRADTKE": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "PagoConTarjetaLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "PagoConYapeLambdaVersionk6b1nrQ6lwXfM43W9fQpunppjjvM79307Fl9ssxacw": {
+          "PagoConYapeLambdaVersionqHTerd70kWvVC3OTsghhJtgGk2UyU8JNGt1O1QN4AQ": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "PagoConYapeLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "ManejarErrorValidacionLambdaVersionUwCkUN4ByhIUbqUZKRRIp9PhdZND6bd4T8VxMTPwYM": {
+          "ManejarErrorValidacionLambdaVersionbglfmbsYdMOt84FVgh2Tt8RADj9AeiuLdIvxYlINSU": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ManejarErrorValidacionLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "CreateAlumnoLambdaVersionQulwQ3CaMeYW41ngiWoO71vFJKHbCHT9N70u3NwsmUw": {
+          "CreateAlumnoLambdaVersionNObUzOFmQ716kpZevfxzKy9F7zppJZwlwgSwBhchCuk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "CreateAlumnoLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "GetAlumnoLambdaVersionW9EXlQfKMPGcRDjHE20OSPFSIPR9WtCnibFuXz4m14": {
+          "GetAlumnoLambdaVersionN480V7YPjNVsVT08TbtX9sDttlJ7AiYO3ewxU0c": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetAlumnoLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "UpdateAlumnoLambdaVersionPKdyWI4rmu1Ndb0HlLSl7HeW2AOJY8nOXuCP5JrAhaY": {
+          "UpdateAlumnoLambdaVersion0Xl28jaJ7vVirQJERMoLnqsGoZIcffgOa6d68e0G0U": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "UpdateAlumnoLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "DeleteAlumnoLambdaVersionFpN9BqufccUF2aSX3fiW6rKL5CGrZrxTknIwcBnSsY": {
+          "DeleteAlumnoLambdaVersiongO0xdkXPSm1UCgMKsnuJq9ck5XrPZBluVSKp9Kf8w": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "DeleteAlumnoLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "ListAlumnosLambdaVersion21AtiRB2lqLbyqRlIZeTK1nEMrRxbJ9086mXKQsvYnI": {
+          "ListAlumnosLambdaVersions8KbVPUrgvrpRTJqa2cyhQYQ3WE8PeFD7JVlnePQJBY": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ListAlumnosLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "ListAlumnosPorAulaLambdaVersionGHSWtGRjVL3sQxavM7lzqFrod60MC0q0NQtvXkhKU": {
+          "ListAlumnosPorAulaLambdaVersionLxTf95E2lGE3SiEljPVEiQpYthwZrbNnzKj6mquH9U": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ListAlumnosPorAulaLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "CreateAulaLambdaVersionL3q9cRQEcZBTFxeOOeWkUOofqiGn1X5YiYLroLSnhTo": {
+          "CreateAulaLambdaVersionyqvawfDiqsbmMT4VM1oRYJqFUiZgjIjcgQfykSqic": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "CreateAulaLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "GetAulaLambdaVersionhnMDcZsYp6Rq3tysDu3UHAhxQXViehqYwvAh91jw": {
+          "GetAulaLambdaVersionaHgHnT7w5xD8YULXW0xzZCurWWjNNkvXzRrIKq0Y8": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "GetAulaLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
-          "ListAulasLambdaVersiondShgZNpuFMGZTAHQdySIwL74qZbdLWBqMb2JFTphg0": {
+          "ListAulasLambdaVersionYLhdtSfWQEDP0Dtm98nYaW1CO5dnoKxVOzJdA35I": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ListAulasLambdaFunction"
               },
-              "CodeSha256": "dVTaj9529oSt9V85qGCM3ii5i6NY2HS53MvDigqcuuA="
+              "CodeSha256": "0wCNst5ndEEozSZvInilwLBBbMb6Fp6Uh4rQhLrd2bo="
             }
           },
           "FlujoPagoRole": {
@@ -951,6 +1035,72 @@
               "Policy": ""
             }
           },
+          "ApiGatewayResourceUsuarios": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Fn::GetAtt": [
+                  "ApiGatewayRestApi",
+                  "RootResourceId"
+                ]
+              },
+              "PathPart": "usuarios",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
+          "ApiGatewayResourceUsuariosUsuarioidVar": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Ref": "ApiGatewayResourceUsuarios"
+              },
+              "PathPart": "{usuarioId}",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
+          "ApiGatewayResourceUsuariosUsuarioidVarTransacciones": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Ref": "ApiGatewayResourceUsuariosUsuarioidVar"
+              },
+              "PathPart": "transacciones",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
+          "ApiGatewayResourceTransacciones": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Fn::GetAtt": [
+                  "ApiGatewayRestApi",
+                  "RootResourceId"
+                ]
+              },
+              "PathPart": "transacciones",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
+          "ApiGatewayResourceTransaccionesReferenciaVar": {
+            "Type": "AWS::ApiGateway::Resource",
+            "Properties": {
+              "ParentId": {
+                "Ref": "ApiGatewayResourceTransacciones"
+              },
+              "PathPart": "{referencia}",
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              }
+            }
+          },
           "ApiGatewayResourceAlumnos": {
             "Type": "AWS::ApiGateway::Resource",
             "Properties": {
@@ -1016,6 +1166,98 @@
                 "Ref": "ApiGatewayRestApi"
               }
             }
+          },
+          "ApiGatewayMethodUsuariosUsuarioidVarTransaccionesGet": {
+            "Type": "AWS::ApiGateway::Method",
+            "Properties": {
+              "HttpMethod": "GET",
+              "RequestParameters": {},
+              "ResourceId": {
+                "Ref": "ApiGatewayResourceUsuariosUsuarioidVarTransacciones"
+              },
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              },
+              "ApiKeyRequired": false,
+              "AuthorizationType": "NONE",
+              "Integration": {
+                "IntegrationHttpMethod": "POST",
+                "Type": "AWS_PROXY",
+                "Uri": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":apigateway:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":lambda:path/2015-03-31/functions/",
+                      {
+                        "Fn::GetAtt": [
+                          "ListTransaccionesPorUsuarioLambdaFunction",
+                          "Arn"
+                        ]
+                      },
+                      "/invocations"
+                    ]
+                  ]
+                }
+              },
+              "MethodResponses": []
+            },
+            "DependsOn": [
+              "ListTransaccionesPorUsuarioLambdaPermissionApiGateway"
+            ]
+          },
+          "ApiGatewayMethodTransaccionesReferenciaVarGet": {
+            "Type": "AWS::ApiGateway::Method",
+            "Properties": {
+              "HttpMethod": "GET",
+              "RequestParameters": {},
+              "ResourceId": {
+                "Ref": "ApiGatewayResourceTransaccionesReferenciaVar"
+              },
+              "RestApiId": {
+                "Ref": "ApiGatewayRestApi"
+              },
+              "ApiKeyRequired": false,
+              "AuthorizationType": "NONE",
+              "Integration": {
+                "IntegrationHttpMethod": "POST",
+                "Type": "AWS_PROXY",
+                "Uri": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":apigateway:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":lambda:path/2015-03-31/functions/",
+                      {
+                        "Fn::GetAtt": [
+                          "GetTransaccionLambdaFunction",
+                          "Arn"
+                        ]
+                      },
+                      "/invocations"
+                    ]
+                  ]
+                }
+              },
+              "MethodResponses": []
+            },
+            "DependsOn": [
+              "GetTransaccionLambdaPermissionApiGateway"
+            ]
           },
           "ApiGatewayMethodAlumnosPost": {
             "Type": "AWS::ApiGateway::Method",
@@ -1431,7 +1673,7 @@
               "ListAulasLambdaPermissionApiGateway"
             ]
           },
-          "ApiGatewayDeployment1756945319586": {
+          "ApiGatewayDeployment1756955242911": {
             "Type": "AWS::ApiGateway::Deployment",
             "Properties": {
               "RestApiId": {
@@ -1440,6 +1682,8 @@
               "StageName": "dev"
             },
             "DependsOn": [
+              "ApiGatewayMethodUsuariosUsuarioidVarTransaccionesGet",
+              "ApiGatewayMethodTransaccionesReferenciaVarGet",
               "ApiGatewayMethodAlumnosPost",
               "ApiGatewayMethodAlumnosIdVarGet",
               "ApiGatewayMethodAlumnosIdVarPut",
@@ -1450,6 +1694,80 @@
               "ApiGatewayMethodAulasIdVarGet",
               "ApiGatewayMethodAulasGet"
             ]
+          },
+          "ListTransaccionesPorUsuarioLambdaPermissionApiGateway": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "ListTransaccionesPorUsuarioLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "ApiGatewayRestApi"
+                    },
+                    "/*/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "GetTransaccionLambdaPermissionApiGateway": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "GetTransaccionLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "ApiGatewayRestApi"
+                    },
+                    "/*/*"
+                  ]
+                ]
+              }
+            }
           },
           "CreateAlumnoLambdaPermissionApiGateway": {
             "Type": "AWS::Lambda::Permission",
@@ -1784,6 +2102,43 @@
               }
             }
           },
+          "TablaTransacciones": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+              "TableName": "Transacciones",
+              "AttributeDefinitions": [
+                {
+                  "AttributeName": "referencia",
+                  "AttributeType": "S"
+                },
+                {
+                  "AttributeName": "usuarioId",
+                  "AttributeType": "S"
+                }
+              ],
+              "KeySchema": [
+                {
+                  "AttributeName": "referencia",
+                  "KeyType": "HASH"
+                }
+              ],
+              "GlobalSecondaryIndexes": [
+                {
+                  "IndexName": "UsuarioIndex",
+                  "KeySchema": [
+                    {
+                      "AttributeName": "usuarioId",
+                      "KeyType": "HASH"
+                    }
+                  ],
+                  "Projection": {
+                    "ProjectionType": "ALL"
+                  }
+                }
+              ],
+              "BillingMode": "PAY_PER_REQUEST"
+            }
+          },
           "TablaAlumnos": {
             "Type": "AWS::DynamoDB::Table",
             "Properties": {
@@ -1832,10 +2187,28 @@
               "Name": "sls-mi-proyecto-serverless-dev-ServerlessDeploymentBucketName"
             }
           },
+          "ListTransaccionesPorUsuarioLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "ListTransaccionesPorUsuarioLambdaVersionfMUdHGFrZLPecIMXuYfXYGAbtF7xawBR4YDvzFEeQM"
+            },
+            "Export": {
+              "Name": "sls-mi-proyecto-serverless-dev-ListTransaccionesPorUsuarioLambdaFunctionQualifiedArn"
+            }
+          },
+          "GetTransaccionLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "GetTransaccionLambdaVersionh6C1BbuALY6Kw1PVb5fjSPkvTzCXBdM1GWZJBrlIY"
+            },
+            "Export": {
+              "Name": "sls-mi-proyecto-serverless-dev-GetTransaccionLambdaFunctionQualifiedArn"
+            }
+          },
           "ValidarDatosLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ValidarDatosLambdaVersionGzkPCDlikGsTYjzcWLWE3jPNCOnhDNpmXD4bjUEi1E"
+              "Ref": "ValidarDatosLambdaVersionBDt5qTOaWnoX8itDFHgp76vICsWxiwWAnsXoThac4"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ValidarDatosLambdaFunctionQualifiedArn"
@@ -1844,7 +2217,7 @@
           "ConfirmarTransaccionLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ConfirmarTransaccionLambdaVersionViV4kRyPqIXEjZLe9DoPJhq0D6wey3rQSHOYQDhlk"
+              "Ref": "ConfirmarTransaccionLambdaVersionnEGl8xY8fGk42xSO4A8BukV3Yt6vUdOYd8yyZtIXR8"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ConfirmarTransaccionLambdaFunctionQualifiedArn"
@@ -1853,7 +2226,7 @@
           "PagoConTarjetaLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "PagoConTarjetaLambdaVersion4gu4O3zbIK9erdcj3p455CVkwfFfmwevO11kXEP8OQ"
+              "Ref": "PagoConTarjetaLambdaVersionW83W7FGXZDlTS03uJKppcCDKly4aEyZlOhnnxRADTKE"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-PagoConTarjetaLambdaFunctionQualifiedArn"
@@ -1862,7 +2235,7 @@
           "PagoConYapeLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "PagoConYapeLambdaVersionk6b1nrQ6lwXfM43W9fQpunppjjvM79307Fl9ssxacw"
+              "Ref": "PagoConYapeLambdaVersionqHTerd70kWvVC3OTsghhJtgGk2UyU8JNGt1O1QN4AQ"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-PagoConYapeLambdaFunctionQualifiedArn"
@@ -1871,7 +2244,7 @@
           "ManejarErrorValidacionLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ManejarErrorValidacionLambdaVersionUwCkUN4ByhIUbqUZKRRIp9PhdZND6bd4T8VxMTPwYM"
+              "Ref": "ManejarErrorValidacionLambdaVersionbglfmbsYdMOt84FVgh2Tt8RADj9AeiuLdIvxYlINSU"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ManejarErrorValidacionLambdaFunctionQualifiedArn"
@@ -1880,7 +2253,7 @@
           "CreateAlumnoLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "CreateAlumnoLambdaVersionQulwQ3CaMeYW41ngiWoO71vFJKHbCHT9N70u3NwsmUw"
+              "Ref": "CreateAlumnoLambdaVersionNObUzOFmQ716kpZevfxzKy9F7zppJZwlwgSwBhchCuk"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-CreateAlumnoLambdaFunctionQualifiedArn"
@@ -1889,7 +2262,7 @@
           "GetAlumnoLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetAlumnoLambdaVersionW9EXlQfKMPGcRDjHE20OSPFSIPR9WtCnibFuXz4m14"
+              "Ref": "GetAlumnoLambdaVersionN480V7YPjNVsVT08TbtX9sDttlJ7AiYO3ewxU0c"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-GetAlumnoLambdaFunctionQualifiedArn"
@@ -1898,7 +2271,7 @@
           "UpdateAlumnoLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "UpdateAlumnoLambdaVersionPKdyWI4rmu1Ndb0HlLSl7HeW2AOJY8nOXuCP5JrAhaY"
+              "Ref": "UpdateAlumnoLambdaVersion0Xl28jaJ7vVirQJERMoLnqsGoZIcffgOa6d68e0G0U"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-UpdateAlumnoLambdaFunctionQualifiedArn"
@@ -1907,7 +2280,7 @@
           "DeleteAlumnoLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "DeleteAlumnoLambdaVersionFpN9BqufccUF2aSX3fiW6rKL5CGrZrxTknIwcBnSsY"
+              "Ref": "DeleteAlumnoLambdaVersiongO0xdkXPSm1UCgMKsnuJq9ck5XrPZBluVSKp9Kf8w"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-DeleteAlumnoLambdaFunctionQualifiedArn"
@@ -1916,7 +2289,7 @@
           "ListAlumnosLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ListAlumnosLambdaVersion21AtiRB2lqLbyqRlIZeTK1nEMrRxbJ9086mXKQsvYnI"
+              "Ref": "ListAlumnosLambdaVersions8KbVPUrgvrpRTJqa2cyhQYQ3WE8PeFD7JVlnePQJBY"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ListAlumnosLambdaFunctionQualifiedArn"
@@ -1925,7 +2298,7 @@
           "ListAlumnosPorAulaLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ListAlumnosPorAulaLambdaVersionGHSWtGRjVL3sQxavM7lzqFrod60MC0q0NQtvXkhKU"
+              "Ref": "ListAlumnosPorAulaLambdaVersionLxTf95E2lGE3SiEljPVEiQpYthwZrbNnzKj6mquH9U"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ListAlumnosPorAulaLambdaFunctionQualifiedArn"
@@ -1934,7 +2307,7 @@
           "CreateAulaLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "CreateAulaLambdaVersionL3q9cRQEcZBTFxeOOeWkUOofqiGn1X5YiYLroLSnhTo"
+              "Ref": "CreateAulaLambdaVersionyqvawfDiqsbmMT4VM1oRYJqFUiZgjIjcgQfykSqic"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-CreateAulaLambdaFunctionQualifiedArn"
@@ -1943,7 +2316,7 @@
           "GetAulaLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "GetAulaLambdaVersionhnMDcZsYp6Rq3tysDu3UHAhxQXViehqYwvAh91jw"
+              "Ref": "GetAulaLambdaVersionaHgHnT7w5xD8YULXW0xzZCurWWjNNkvXzRrIKq0Y8"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-GetAulaLambdaFunctionQualifiedArn"
@@ -1952,7 +2325,7 @@
           "ListAulasLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ListAulasLambdaVersiondShgZNpuFMGZTAHQdySIwL74qZbdLWBqMb2JFTphg0"
+              "Ref": "ListAulasLambdaVersionYLhdtSfWQEDP0Dtm98nYaW1CO5dnoKxVOzJdA35I"
             },
             "Export": {
               "Name": "sls-mi-proyecto-serverless-dev-ListAulasLambdaFunctionQualifiedArn"
@@ -2086,6 +2459,56 @@
     ],
     "pluginsData": {},
     "functions": {
+      "listTransaccionesPorUsuario": {
+        "handler": "src/lambdas/listTransaccionesPorUsuario.handler",
+        "events": [
+          {
+            "http": {
+              "path": "usuarios/{usuarioId}/transacciones",
+              "method": "get",
+              "integration": "AWS_PROXY"
+            }
+          }
+        ],
+        "name": "mi-proyecto-serverless-dev-listTransaccionesPorUsuario",
+        "package": {
+          "exclude": [
+            "node_modules/serverless-plugin-typescript"
+          ],
+          "include": [],
+          "patterns": []
+        },
+        "memory": 1024,
+        "timeout": 6,
+        "runtime": "nodejs18.x",
+        "vpc": {},
+        "versionLogicalId": "ListTransaccionesPorUsuarioLambdaVersionfMUdHGFrZLPecIMXuYfXYGAbtF7xawBR4YDvzFEeQM"
+      },
+      "getTransaccion": {
+        "handler": "src/lambdas/getTransaccion.handler",
+        "events": [
+          {
+            "http": {
+              "path": "transacciones/{referencia}",
+              "method": "get",
+              "integration": "AWS_PROXY"
+            }
+          }
+        ],
+        "name": "mi-proyecto-serverless-dev-getTransaccion",
+        "package": {
+          "exclude": [
+            "node_modules/serverless-plugin-typescript"
+          ],
+          "include": [],
+          "patterns": []
+        },
+        "memory": 1024,
+        "timeout": 6,
+        "runtime": "nodejs18.x",
+        "vpc": {},
+        "versionLogicalId": "GetTransaccionLambdaVersionh6C1BbuALY6Kw1PVb5fjSPkvTzCXBdM1GWZJBrlIY"
+      },
       "validarDatos": {
         "handler": "src/lambdas/validarDatos.handler",
         "events": [],
@@ -2101,7 +2524,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ValidarDatosLambdaVersionGzkPCDlikGsTYjzcWLWE3jPNCOnhDNpmXD4bjUEi1E"
+        "versionLogicalId": "ValidarDatosLambdaVersionBDt5qTOaWnoX8itDFHgp76vICsWxiwWAnsXoThac4"
       },
       "confirmarTransaccion": {
         "handler": "src/lambdas/confirmarTransaccion.handler",
@@ -2118,7 +2541,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ConfirmarTransaccionLambdaVersionViV4kRyPqIXEjZLe9DoPJhq0D6wey3rQSHOYQDhlk"
+        "versionLogicalId": "ConfirmarTransaccionLambdaVersionnEGl8xY8fGk42xSO4A8BukV3Yt6vUdOYd8yyZtIXR8"
       },
       "pagoConTarjeta": {
         "handler": "src/lambdas/pagoConTarjeta.handler",
@@ -2135,7 +2558,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "PagoConTarjetaLambdaVersion4gu4O3zbIK9erdcj3p455CVkwfFfmwevO11kXEP8OQ"
+        "versionLogicalId": "PagoConTarjetaLambdaVersionW83W7FGXZDlTS03uJKppcCDKly4aEyZlOhnnxRADTKE"
       },
       "pagoConYape": {
         "handler": "src/lambdas/pagoConYape.handler",
@@ -2152,7 +2575,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "PagoConYapeLambdaVersionk6b1nrQ6lwXfM43W9fQpunppjjvM79307Fl9ssxacw"
+        "versionLogicalId": "PagoConYapeLambdaVersionqHTerd70kWvVC3OTsghhJtgGk2UyU8JNGt1O1QN4AQ"
       },
       "manejarErrorValidacion": {
         "handler": "src/lambdas/manejarErrorValidacion.handler",
@@ -2169,7 +2592,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ManejarErrorValidacionLambdaVersionUwCkUN4ByhIUbqUZKRRIp9PhdZND6bd4T8VxMTPwYM"
+        "versionLogicalId": "ManejarErrorValidacionLambdaVersionbglfmbsYdMOt84FVgh2Tt8RADj9AeiuLdIvxYlINSU"
       },
       "createAlumno": {
         "handler": "src/handlers/alumno/index.createAlumno",
@@ -2194,7 +2617,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "CreateAlumnoLambdaVersionQulwQ3CaMeYW41ngiWoO71vFJKHbCHT9N70u3NwsmUw"
+        "versionLogicalId": "CreateAlumnoLambdaVersionNObUzOFmQ716kpZevfxzKy9F7zppJZwlwgSwBhchCuk"
       },
       "getAlumno": {
         "handler": "src/handlers/alumno/index.getAlumno",
@@ -2219,7 +2642,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "GetAlumnoLambdaVersionW9EXlQfKMPGcRDjHE20OSPFSIPR9WtCnibFuXz4m14"
+        "versionLogicalId": "GetAlumnoLambdaVersionN480V7YPjNVsVT08TbtX9sDttlJ7AiYO3ewxU0c"
       },
       "updateAlumno": {
         "handler": "src/handlers/alumno/index.updateAlumno",
@@ -2244,7 +2667,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "UpdateAlumnoLambdaVersionPKdyWI4rmu1Ndb0HlLSl7HeW2AOJY8nOXuCP5JrAhaY"
+        "versionLogicalId": "UpdateAlumnoLambdaVersion0Xl28jaJ7vVirQJERMoLnqsGoZIcffgOa6d68e0G0U"
       },
       "deleteAlumno": {
         "handler": "src/handlers/alumno/index.deleteAlumno",
@@ -2269,7 +2692,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "DeleteAlumnoLambdaVersionFpN9BqufccUF2aSX3fiW6rKL5CGrZrxTknIwcBnSsY"
+        "versionLogicalId": "DeleteAlumnoLambdaVersiongO0xdkXPSm1UCgMKsnuJq9ck5XrPZBluVSKp9Kf8w"
       },
       "listAlumnos": {
         "handler": "src/handlers/alumno/index.listAlumnos",
@@ -2294,7 +2717,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ListAlumnosLambdaVersion21AtiRB2lqLbyqRlIZeTK1nEMrRxbJ9086mXKQsvYnI"
+        "versionLogicalId": "ListAlumnosLambdaVersions8KbVPUrgvrpRTJqa2cyhQYQ3WE8PeFD7JVlnePQJBY"
       },
       "listAlumnosPorAula": {
         "handler": "src/handlers/alumno/index.listAlumnosPorAula",
@@ -2319,7 +2742,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ListAlumnosPorAulaLambdaVersionGHSWtGRjVL3sQxavM7lzqFrod60MC0q0NQtvXkhKU"
+        "versionLogicalId": "ListAlumnosPorAulaLambdaVersionLxTf95E2lGE3SiEljPVEiQpYthwZrbNnzKj6mquH9U"
       },
       "createAula": {
         "handler": "src/handlers/aula/index.createAula",
@@ -2344,7 +2767,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "CreateAulaLambdaVersionL3q9cRQEcZBTFxeOOeWkUOofqiGn1X5YiYLroLSnhTo"
+        "versionLogicalId": "CreateAulaLambdaVersionyqvawfDiqsbmMT4VM1oRYJqFUiZgjIjcgQfykSqic"
       },
       "getAula": {
         "handler": "src/handlers/aula/index.getAula",
@@ -2369,7 +2792,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "GetAulaLambdaVersionhnMDcZsYp6Rq3tysDu3UHAhxQXViehqYwvAh91jw"
+        "versionLogicalId": "GetAulaLambdaVersionaHgHnT7w5xD8YULXW0xzZCurWWjNNkvXzRrIKq0Y8"
       },
       "listAulas": {
         "handler": "src/handlers/aula/index.listAulas",
@@ -2394,11 +2817,48 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "ListAulasLambdaVersiondShgZNpuFMGZTAHQdySIwL74qZbdLWBqMb2JFTphg0"
+        "versionLogicalId": "ListAulasLambdaVersionYLhdtSfWQEDP0Dtm98nYaW1CO5dnoKxVOzJdA35I"
       }
     },
     "resources": {
       "Resources": {
+        "TablaTransacciones": {
+          "Type": "AWS::DynamoDB::Table",
+          "Properties": {
+            "TableName": "Transacciones",
+            "AttributeDefinitions": [
+              {
+                "AttributeName": "referencia",
+                "AttributeType": "S"
+              },
+              {
+                "AttributeName": "usuarioId",
+                "AttributeType": "S"
+              }
+            ],
+            "KeySchema": [
+              {
+                "AttributeName": "referencia",
+                "KeyType": "HASH"
+              }
+            ],
+            "GlobalSecondaryIndexes": [
+              {
+                "IndexName": "UsuarioIndex",
+                "KeySchema": [
+                  {
+                    "AttributeName": "usuarioId",
+                    "KeyType": "HASH"
+                  }
+                ],
+                "Projection": {
+                  "ProjectionType": "ALL"
+                }
+              }
+            ],
+            "BillingMode": "PAY_PER_REQUEST"
+          }
+        },
         "TablaAlumnos": {
           "Type": "AWS::DynamoDB::Table",
           "Properties": {
@@ -2585,7 +3045,7 @@
     "artifact": "/Users/miguelcarhuas/mcarhuas/2.Development/Typescript/serverless/mi-proyecto-serverless/.build/.serverless/mi-proyecto-serverless.zip"
   },
   "package": {
-    "artifactDirectoryName": "serverless/mi-proyecto-serverless/dev/1756945437338-2025-09-04T00:23:57.338Z",
+    "artifactDirectoryName": "serverless/mi-proyecto-serverless/dev/1756955362821-2025-09-04T03:09:22.821Z",
     "artifact": "mi-proyecto-serverless.zip"
   }
 }

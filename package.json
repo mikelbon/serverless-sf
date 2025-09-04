@@ -23,6 +23,7 @@
     "typescript": "^5.3.3"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.879.0",
     "aws-sdk": "^2.1692.0",
     "uuid": "^11.1.0"
   }

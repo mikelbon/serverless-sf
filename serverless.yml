@@ -13,11 +13,13 @@ provider:
         - dynamodb:GetItem
         - dynamodb:UpdateItem
         - dynamodb:DeleteItem
+        - dynamodb:Query
         - dynamodb:Scan
         - lambda:InvokeFunction
       Resource:
         - arn:aws:dynamodb:${self:provider.region}:*:table/Alumnos
         - arn:aws:dynamodb:${self:provider.region}:*:table/Aulas
+        - arn:aws:dynamodb:${self:provider.region}:*:table/Transacciones
 
 plugins:
   - serverless-plugin-typescript
@@ -25,6 +27,18 @@ plugins:
   - serverless-step-functions
 
 functions:
+  listTransaccionesPorUsuario:
+    handler: src/lambdas/listTransaccionesPorUsuario.handler
+    events:
+      - http:
+          path: usuarios/{usuarioId}/transacciones
+          method: get
+  getTransaccion:
+    handler: src/lambdas/getTransaccion.handler
+    events:
+      - http:
+          path: transacciones/{referencia}
+          method: get
   validarDatos:
     handler: src/lambdas/validarDatos.handler
   confirmarTransaccion:
@@ -191,6 +205,26 @@ stepFunctions:
 
 resources:
   Resources:
+    TablaTransacciones:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Transacciones
+        AttributeDefinitions:
+          - AttributeName: referencia
+            AttributeType: S
+          - AttributeName: usuarioId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: referencia
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: UsuarioIndex
+            KeySchema:
+              - AttributeName: usuarioId
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST
     TablaAlumnos:
       Type: AWS::DynamoDB::Table
       Properties:
