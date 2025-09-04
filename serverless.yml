@@ -14,48 +14,180 @@ provider:
         - dynamodb:UpdateItem
         - dynamodb:DeleteItem
         - dynamodb:Scan
+        - lambda:InvokeFunction
       Resource:
         - arn:aws:dynamodb:${self:provider.region}:*:table/Alumnos
+        - arn:aws:dynamodb:${self:provider.region}:*:table/Aulas
 
 plugins:
   - serverless-plugin-typescript
   - serverless-offline
+  - serverless-step-functions
 
 functions:
+  validarDatos:
+    handler: src/lambdas/validarDatos.handler
+  confirmarTransaccion:
+    handler: src/lambdas/confirmarTransaccion.handler
+  pagoConTarjeta:
+    handler: src/lambdas/pagoConTarjeta.handler
+  pagoConYape:
+    handler: src/lambdas/pagoConYape.handler
+  manejarErrorValidacion:
+    handler: src/lambdas/manejarErrorValidacion.handler
+
   createAlumno:
-    handler: src/handlers/alumno.createAlumno
+    handler: src/handlers/alumno/index.createAlumno
     events:
       - http:
           path: alumnos
           method: post
 
   getAlumno:
-    handler: src/handlers/alumno.getAlumno
+    handler: src/handlers/alumno/index.getAlumno
     events:
       - http:
           path: alumnos/{id}
           method: get
 
   updateAlumno:
-    handler: src/handlers/alumno.updateAlumno
+    handler: src/handlers/alumno/index.updateAlumno
     events:
       - http:
           path: alumnos/{id}
           method: put
 
   deleteAlumno:
-    handler: src/handlers/alumno.deleteAlumno
+    handler: src/handlers/alumno/index.deleteAlumno
     events:
       - http:
           path: alumnos/{id}
           method: delete
 
   listAlumnos:
-    handler: src/handlers/alumno.listAlumnos
+    handler: src/handlers/alumno/index.listAlumnos
     events:
       - http:
           path: alumnos
           method: get
+
+  listAlumnosPorAula:
+    handler: src/handlers/alumno/index.listAlumnosPorAula
+    events:
+      - http:
+          path: aulas/{id}/alumnos
+          method: get
+
+  createAula:
+    handler: src/handlers/aula/index.createAula
+    events:
+      - http:
+          path: aulas
+          method: post
+
+  getAula:
+    handler: src/handlers/aula/index.getAula
+    events:
+      - http:
+          path: aulas/{id}
+          method: get
+
+  listAulas:
+    handler: src/handlers/aula/index.listAulas
+    events:
+      - http:
+          path: aulas
+          method: get
+
+stepFunctions:
+  stateMachines:
+    flujoPago:
+      name: flujoPago
+      definition:
+        StartAt: ValidarDatos
+        States:
+          ValidarDatos:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: !GetAtt validarDatos.Arn
+              Payload:
+                monto.$: "$.monto"
+                medio.$: "$.medio"
+                usuarioId.$: "$.usuarioId"
+            ResultSelector:
+              validado.$: "$.Payload.validado"
+              monto.$: "$.Payload.monto"
+              medio.$: "$.Payload.medio"
+              usuarioId.$: "$.Payload.usuarioId"
+            ResultPath: "$.validacion"
+            Next: MedioDePago
+            Catch:
+              - ErrorEquals:
+                  - "Error"
+                ResultPath: "$.error"
+                Next: ManejarErrorValidacion
+
+          ManejarErrorValidacion:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: !GetAtt manejarErrorValidacion.Arn
+              Payload:
+                Error.$: "$.error"
+            End: true
+
+          MedioDePago:
+            Type: Choice
+            Choices:
+              - Variable: "$.validacion.medio"
+                StringEquals: "tarjeta"
+                Next: PagoConTarjeta
+              - Variable: "$.validacion.medio"
+                StringEquals: "yape"
+                Next: PagoConYape
+            Default: Fallback
+
+          PagoConTarjeta:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: !GetAtt pagoConTarjeta.Arn
+              Payload:
+                medio.$: "$.validacion.medio"
+                monto.$: "$.validacion.monto"
+                usuarioId.$: "$.validacion.usuarioId"
+            ResultSelector:
+              estado.$: "$.Payload.estado"
+              referencia.$: "$.Payload.referencia"
+              medio.$: "$.Payload.medio"    
+            ResultPath: "$.pago"
+            Next: ConfirmarTransaccion
+
+          PagoConYape:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: !GetAtt pagoConYape.Arn
+              Payload:
+                Input.$: "$"
+            Next: ConfirmarTransaccion
+
+          ConfirmarTransaccion:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: !GetAtt confirmarTransaccion.Arn
+              Payload:
+                estado.$: "$.pago.estado"
+                referencia.$: "$.pago.referencia"
+                medio.$: "$.pago.medio"
+            End: true
+
+          Fallback:
+            Type: Fail
+            Error: "MedioDePagoNoSoportado"
+            Cause: "El medio de pago no está soportado"
 
 resources:
   Resources:
@@ -68,5 +200,16 @@ resources:
             AttributeType: S
         KeySchema:
           - AttributeName: alumnoId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+    TablaAulas:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Aulas
+        AttributeDefinitions:
+          - AttributeName: aulaId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: aulaId
             KeyType: HASH
         BillingMode: PAY_PER_REQUEST

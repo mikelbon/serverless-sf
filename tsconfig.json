@@ -7,7 +7,7 @@
         ],
         "strict": true,
         "esModuleInterop": true,
-        "outDir": ".build",
+        "outDir": "dist",
         "rootDir": "src",
         "resolveJsonModule": true,
         "skipLibCheck": true
@@ -17,6 +17,6 @@
     ],
     "exclude": [
         "node_modules",
-        ".build"
+        "dist"
     ]
 }

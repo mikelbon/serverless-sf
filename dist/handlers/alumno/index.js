@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.listAlumnosPorAula = exports.listAlumnos = exports.deleteAlumno = exports.updateAlumno = exports.getAlumno = exports.createAlumno = void 0;
+var create_1 = require("./create");
+Object.defineProperty(exports, "createAlumno", { enumerable: true, get: function () { return create_1.createAlumno; } });
+var get_1 = require("./get");
+Object.defineProperty(exports, "getAlumno", { enumerable: true, get: function () { return get_1.getAlumno; } });
+var update_1 = require("./update");
+Object.defineProperty(exports, "updateAlumno", { enumerable: true, get: function () { return update_1.updateAlumno; } });
+var delete_1 = require("./delete");
+Object.defineProperty(exports, "deleteAlumno", { enumerable: true, get: function () { return delete_1.deleteAlumno; } });
+var list_1 = require("./list");
+Object.defineProperty(exports, "listAlumnos", { enumerable: true, get: function () { return list_1.listAlumnos; } });
+var list_2 = require("./list");
+Object.defineProperty(exports, "listAlumnosPorAula", { enumerable: true, get: function () { return list_2.listAlumnosPorAula; } });
